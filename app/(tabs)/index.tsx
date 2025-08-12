@@ -1,75 +1,143 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Card } from "@/types/card";
+import { Link } from "expo-router";
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
-
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
-}
+const cardsMock: Card[] = [
+  {
+    id: "1",
+    title: "Morning Exercise Routine",
+    description:
+      "Complete 30-minute workout including cardio and strength training",
+    startDate: new Date("2025-01-01 07:00:00"),
+    endDate: new Date("2025-01-01 07:30:00"),
+    done: false,
+    tags: [
+      {
+        name: "Fitness",
+        colorHex: "#FF6B6B",
+      },
+      {
+        name: "Morning",
+        colorHex: "#4ECDC4",
+      },
+    ],
+    recurrency: "daily",
+    lastDoneAt: null,
+  },
+  {
+    id: "2",
+    title: "Team Standup Meeting",
+    description:
+      "Daily sync with development team to discuss progress and blockers",
+    startDate: new Date("2025-01-01 09:00:00"),
+    endDate: new Date("2025-01-01 09:15:00"),
+    done: false,
+    tags: [
+      {
+        name: "Work",
+        colorHex: "#45B7D1",
+      },
+      {
+        name: "Meeting",
+        colorHex: "#96CEB4",
+      },
+    ],
+    recurrency: "daily",
+    lastDoneAt: null,
+  },
+  {
+    id: "3",
+    title: "Grocery Shopping",
+    description:
+      "Buy ingredients for weekly meal prep and household essentials",
+    startDate: new Date("2025-01-01 18:00:00"),
+    endDate: new Date("2025-01-01 19:00:00"),
+    done: false,
+    tags: [
+      {
+        name: "Personal",
+        colorHex: "#FFEAA7",
+      },
+      {
+        name: "Shopping",
+        colorHex: "#DDA0DD",
+      },
+    ],
+    recurrency: "weekly",
+    lastDoneAt: null,
+  },
+  {
+    id: "4",
+    title: "Code Review",
+    description: "Review pull requests for the authentication module",
+    startDate: new Date("2025-01-01 14:00:00"),
+    endDate: new Date("2025-01-01 15:30:00"),
+    done: false,
+    tags: [
+      {
+        name: "Work",
+        colorHex: "#45B7D1",
+      },
+      {
+        name: "Development",
+        colorHex: "#A8E6CF",
+      },
+    ],
+    recurrency: null,
+    lastDoneAt: null,
+  },
+  {
+    id: "5",
+    title: "Read 30 Minutes",
+    description: "Continue reading 'Atomic Habits' by James Clear",
+    startDate: new Date("2025-01-01 21:00:00"),
+    endDate: new Date("2025-01-01 21:30:00"),
+    done: false,
+    tags: [
+      {
+        name: "Learning",
+        colorHex: "#FF8B94",
+      },
+      {
+        name: "Evening",
+        colorHex: "#6C5CE7",
+      },
+    ],
+    recurrency: "daily",
+    lastDoneAt: null,
+  },
+];
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  app: {
+    flex: 1,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  card: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    width: "100%",
+    padding: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "#ccc",
   },
 });
+
+export default function ListView() {
+  const [cards, setCards] = useState<Card[]>(cardsMock);
+
+  return (
+    <View style={styles.app}>
+      {cards.map((card) => (
+        <View key={card.id} style={styles.card}>
+          <Text>{card.title}</Text>
+          <Link href={{ pathname: "/card/[id]", params: { id: card.id } }}>
+            View
+          </Link>
+        </View>
+      ))}
+    </View>
+  );
+}
