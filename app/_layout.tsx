@@ -1,4 +1,9 @@
-import { Inter_400Regular, useFonts } from "@expo-google-fonts/inter";
+import { CardsProvider } from "@/contexts/cards";
+import {
+  Inter_400Regular,
+  Inter_700Bold,
+  useFonts,
+} from "@expo-google-fonts/inter";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
@@ -8,6 +13,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     Inter_400Regular,
+    Inter_700Bold,
   });
 
   useEffect(() => {
@@ -21,8 +27,11 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-    </Stack>
+    <CardsProvider>
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="card/[id]" options={{ presentation: "modal" }} />
+      </Stack>
+    </CardsProvider>
   );
 }

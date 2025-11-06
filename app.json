@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "mintracker",
-    "slug": "mintracker",
+    "name": "avocadoist",
+    "slug": "avocadoist",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "mintracker",
+    "scheme": "avocadoist",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -17,7 +17,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.anonymous.mintracker"
+      "package": "com.anonymous.avocadoist"
     },
     "web": {
       "bundler": "metro",

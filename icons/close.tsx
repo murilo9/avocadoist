@@ -12,14 +12,14 @@ export function CloseIcon({ color = "#000000", size = 24 }: IconProps) {
       <path
         d="M18 6L6 18"
         stroke={color}
-        stroke-width="1.5"
+        stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
       <path
         d="M6 6L18 18"
         stroke={color}
-        stroke-width="1.5"
+        stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
